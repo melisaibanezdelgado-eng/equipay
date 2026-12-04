@@ -2,7 +2,9 @@
 
 Aplicación web para crear una cuenta compartida, invitar con un código QR, repartir los consumos y buscar promociones. El frontend usa JavaScript y Web Workers. El servidor usa Node.js y SQLite.
 
-## Ejecutar
+**Usar Equipay en línea:** [equipay.cuentas-grupo.workers.dev](https://equipay.cuentas-grupo.workers.dev/)
+
+## Ejecutar en local
 
 Requiere Node.js 24 o superior. La biblioteca QR está incluida en el repositorio.
 
@@ -12,7 +14,15 @@ node server.mjs
 
 Abre http://localhost:3000 desde el mismo equipo. Para probar el QR desde el teléfono, conecta ambos dispositivos a la misma red. Al abrir la invitación desde localhost, Equipay ofrece las direcciones IPv4 locales del servidor. Si hay varias, elige la correspondiente a la red Wi-Fi. El puerto 3000 debe estar accesible desde esa red.
 
-## Publicar
+## Alojamiento web
+
+La dirección pública de Equipay usa un Worker como entrada HTTPS. Las cuentas y los consumos se guardan en una base D1 del servidor alojado. Los QR nuevos se generan con el origen público desde el que se abre la app.
+
+- `hosting/worker.mjs` implementa el servidor para Workers. Ejecuta `node hosting/build.mjs` para generar `hosting/dist/index.mjs` con la interfaz incluida. Al desplegar el servidor, conecta una base D1 con el binding `DB` y aplica `hosting/schema.sql`.
+- `hosting/gateway.mjs` implementa la entrada pública que conserva la base del servidor existente. Configura `EQUIPAY_ORIGIN` en el entorno del Worker con la URL HTTPS del servidor alojado.
+- El directorio local `data/` y las credenciales de despliegue se gestionan fuera del repositorio.
+
+## Publicar el servidor Node.js
 
 Ejecuta `node server.mjs` en un alojamiento que admita Node.js y almacenamiento persistente. Configura `PUBLIC_URL` con el origen HTTPS de la app y `DATA_DIR` con la ruta del volumen persistente. `PORT` y `HOST` permiten cambiar el puerto y la interfaz. El código QR usará el origen de `PUBLIC_URL` cuando esté definido. GitHub aloja el código. La aplicación requiere un servidor en ejecución.
 
