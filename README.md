@@ -2,17 +2,20 @@
 
 Aplicación web para crear una cuenta compartida, invitar con un código QR, repartir los consumos y buscar promociones. El frontend usa JavaScript y Web Workers. El servidor usa Node.js y SQLite.
 
-**Usar Equipay en línea:** [equipay.cuentas-grupo.workers.dev](https://equipay.cuentas-grupo.workers.dev/)
+**[Abrir Equipay en línea](https://equipay.cuentas-grupo.workers.dev/)**
 
-## Ejecutar en local
+<details>
+<summary>Ejecución local para desarrollo (opcional)</summary>
 
-Requiere Node.js 24 o superior. La biblioteca QR está incluida en el repositorio.
+Requiere Node.js 24 o superior. Desde la carpeta del proyecto, ejecuta:
 
 ```bash
 node server.mjs
 ```
 
-Abre http://localhost:3000 desde el mismo equipo. Para probar el QR desde el teléfono, conecta ambos dispositivos a la misma red. Al abrir la invitación desde localhost, Equipay ofrece las direcciones IPv4 locales del servidor. Si hay varias, elige la correspondiente a la red Wi-Fi. El puerto 3000 debe estar accesible desde esa red.
+Para probar tu copia, escribe `127.0.0.1:3000` en el navegador del mismo equipo. Para probar el QR local, conecta ambos dispositivos a la misma red y usa la dirección de red que muestra Equipay.
+
+</details>
 
 ## Alojamiento web
 
